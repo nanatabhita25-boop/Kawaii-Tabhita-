@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8e8ef">
+<title>Tabhita Studio — AI Prompt Builder</title>
+<style>
+:root{--pink:#d982a6;--pink-dark:#a94f76;--pale:#faedf2;--cream:#fffaf4;--ink:#493b40;--muted:#88777e;--line:#f0dce4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#fff8fa,#fffaf4 55%,#fff);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:24px 18px 20px;background:linear-gradient(135deg,#f8e4ec,#fff5ed);border-bottom:1px solid var(--line)}
+.wrap{max-width:900px;margin:auto}.brand{display:flex;align-items:center;justify-content:space-between}.brand h1{font-family:Georgia,serif;letter-spacing:.04em;font-size:clamp(23px,5vw,34px);margin:0;color:var(--pink-dark)}.spark{font-size:25px}.tag{margin:7px 0 0;color:#876b77;font-size:13px}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}.tab{border:1px solid var(--line);background:#fff;border-radius:30px;padding:10px 14px;color:#765e69;white-space:nowrap;font-weight:650}.tab.active{background:var(--pink);border-color:var(--pink);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 5px 18px #a64f7610}.section-title{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:17px}.section-title span{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:750;color:#806b75}input,select,textarea{width:100%;border:1px solid #ead7df;border-radius:11px;padding:11px 12px;background:#fffdfd;color:var(--ink);font:inherit;font-size:14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #d982a620}textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:750;font-size:14px;cursor:pointer}.primary{background:var(--pink);color:#fff;flex:1}.secondary{background:var(--pale);color:var(--pink-dark)}.ghost{background:#fff;border:1px solid var(--line);color:#765e69}
+#output{min-height:160px;background:#fffafc;line-height:1.65}.output-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.output-head h2{font-size:17px;margin:0}.small{font-size:11px;color:var(--muted)}.favorite-item{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:9px;background:#fffafc}.favorite-item p{font-size:12px;line-height:1.5;white-space:pre-wrap;margin:6px 0}.favorite-actions{display:flex;gap:7px;flex-wrap:wrap}.favorite-actions button{font-size:12px;padding:7px 10px}
+footer{text-align:center;color:#a08d95;font-size:11px;padding:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card{padding:14px}.brand h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><h1>♡ TABHITA STUDIO</h1><div class="spark">✿ ✨</div></div><p class="tag">Your Creative Prompt Playground · Create • Combine • Imagine</p></div></header>
+<main>
+  <nav class="tabs" aria-label="Kategori">
+    <button class="tab active" data-category="Karakter">👧 Karakter</button>
+    <button class="tab" data-category="Fashion">👗 Fashion</button>
+    <button class="tab" data-category="Landscape">🏡 Landscape</button>
+    <button class="tab" data-category="Storybook">📖 Storybook</button>
+    <button class="tab" data-category="Produk">🎀 Produk</button>
+    <button class="tab" data-category="Fantasy">🧚 Fantasy</button>
+  </nav>
+  <section class="card">
+    <h2 class="section-title"><span>🌷</span> Build your idea</h2>
+    <div class="grid">
+      <div class="field"><label for="subject">Subjek utama</label><input id="subject" placeholder="Contoh: cute Muslimah girl"></div>
+      <div class="field"><label for="category">Kategori</label><select id="category"><option>Karakter</option><option>Fashion</option><option>Landscape</option><option>Storybook</option><option>Produk</option><option>Fantasy</option></select></div>
+      <div class="field"><label for="appearance">Penampilan / detail</label><input id="appearance" placeholder="Hijab pastel, mata cerah, pipi rosy"></div>
+      <div class="field"><label for="outfit">Pakaian / objek</label><input id="outfit" placeholder="Long dress warna baby pink"></div>
+      <div class="field"><label for="pose">Pose / aktivitas</label><input id="pose" placeholder="Standing, smiling, holding flowers"></div>
+      <div class="field"><label for="background">Background / lokasi</label><input id="background" placeholder="Charming flower garden"></div>
+      <div class="field"><label for="style">Art style</label><select id="style">
+        <option>Adorable kawaii storybook illustration</option><option>Scandinavian Folk Art</option><option>Soft watercolor and colored pencil</option><option>Clean flat vector illustration</option><option>Whimsical children's book illustration</option><option>Ultra photorealistic editorial photography</option><option>3D cute character illustration</option>
+      </select></div>
+      <div class="field"><label for="mood">Mood / suasana</label><select id="mood"><option>Sweet, cheerful and whimsical</option><option>Calm, peaceful and dreamy</option><option>Elegant, feminine and charming</option><option>Playful, fun and energetic</option><option>Magical and enchanting</option><option>Warm, cozy and nostalgic</option></select></div>
+      <div class="field"><label for="palette">Palet warna</label><select id="palette"><option>Pastel pink, cream, peach and soft sage</option><option>Warm pastel colors</option><option>Vibrant cheerful colors</option><option>Soft lavender, baby blue and cream</option><option>Hot pink, magenta, teal and mustard</option><option>Earthy muted natural colors</option></select></div>
+      <div class="field"><label for="ratio">Rasio gambar</label><select id="ratio"><option>9:16 vertical portrait</option><option>1:1 square</option><option>4:5 portrait</option><option>3:4 portrait</option><option>16:9 landscape</option><option>4:3 landscape</option></select></div>
+      <div class="field"><label for="lighting">Lighting</label><select id="lighting"><option>Soft natural daylight</option><option>Warm golden hour lighting</option><option>Dreamy soft studio lighting</option><option>Bright cheerful diffused light</option><option>Cinematic dramatic lighting</option></select></div>
+      <div class="field"><label for="watermark">Watermark (opsional)</label><input id="watermark" value="Nana Tabhita" placeholder="Nama watermark"></div>
+      <div class="field full"><label for="extra">Detail tambahan</label><textarea id="extra" placeholder="Tambahkan detail khusus, properti, ekspresi, atau instruksi lainnya..."></textarea></div>
+    </div>
+    <div class="actions"><button class="btn primary" id="generate">✨ Generate Prompt</button><button class="btn secondary" id="random">🎲 Random Idea</button><button class="btn ghost" id="reset">Reset</button></div>
+  </section>
+  <section class="card">
+    <div class="output-head"><h2>💗 Your generated prompt</h2><span class="small" id="status">Belum dibuat</span></div>
+    <textarea id="output" placeholder="Prompt kamu akan muncul di sini..." readonly></textarea>
+    <div class="actions"><button class="btn primary" id="copy">Copy Prompt</button><button class="btn secondary" id="save">♡ Save Favorite</button></div>
+  </section>
+  <section class="card">
+    <div class="output-head"><h2>⭐ My Favorites</h2><span class="small" id="count">0 prompt</span></div>
+    <div id="favorites"><p class="small">Belum ada prompt favorit. Simpan prompt pertamamu di sini!</p></div>
+  </section>
+  <footer>Made with ♡ for creative minds · TABHITA STUDIO</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let currentPrompt='';
+const fields=['subject','appearance','outfit','pose','background','style','mood','palette','ratio','lighting','watermark','extra'];
+function val(id){return $(id).value.trim()}
+function buildPrompt(){
+ const parts=[];
+ const subject=val('subject')||'an adorable character';
+ parts.push(`Create a high-quality ${val('style').toLowerCase()} featuring ${subject}.`);
+ if(val('appearance'))parts.push(`Appearance and details: ${val('appearance')}.`);
+ if(val('outfit'))parts.push(`Clothing and styling: ${val('outfit')}.`);
+ if(val('pose'))parts.push(`Pose and activity: ${val('pose')}.`);
+ if(val('background'))parts.push(`Environment and background: ${val('background')}.`);
+ parts.push(`Category: ${val('category')}. Mood: ${val('mood')}. Color palette: ${val('palette')}. Lighting: ${val('lighting')}.`);
+ if(val('extra'))parts.push(`Additional instructions: ${val('extra')}.`);
+ parts.push(`Composition: beautifully balanced, clean details, polished professional artwork, visually appealing composition. Aspect ratio: ${val('ratio')}.`);
+ if(val('watermark'))parts.push(`Add a small, elegant and clearly readable watermark text "${val('watermark')}" near the bottom edge.`);
+ parts.push('Avoid distorted anatomy, extra fingers or limbs, messy composition, blurry details, and unwanted text.');
+ currentPrompt=parts.join('\n\n');$('output').value=currentPrompt;$('status').textContent='Prompt berhasil dibuat ✨';
+}
+$('generate').addEventListener('click',buildPrompt);
+$('copy').addEventListener('click',async()=>{if(!currentPrompt){buildPrompt()}try{await navigator.clipboard.writeText(currentPrompt);$('status').textContent='Berhasil disalin!'}catch(e){$('output').select();document.execCommand('copy');$('status').textContent='Silakan salin prompt'}});
+const ideas=[
+{subject:'cute Muslimah girl',appearance:'soft peach skin, bright eyes, rosy cheeks, gentle smile',outfit:'modest pastel pink long dress and matching hijab',pose:'full body, standing and holding a tiny flower basket',background:'whimsical flower garden with layered plants'},
+{subject:'adorable kawaii fashion girl',appearance:'short black bob hair, rosy cheeks, sparkling eyes',outfit:'oversized pink beret, stylish pastel outfit and pearl necklace',pose:'confident fashion pose, looking at camera',background:'clean cream studio with tiny floral decorations'},
+{subject:'storybook cottage',appearance:'tiny windows, flower boxes, charming rounded details',outfit:'',pose:'front view, centered composition',background:'peaceful Scandinavian village with rolling hills'}
+];
+$('random').addEventListener('click',()=>{const x=ideas[Math.floor(Math.random()*ideas.length)];Object.entries(x).forEach(([k,v])=>$(k).value=v);$('category').value=x.subject.includes('cottage')?'Landscape':'Karakter';buildPrompt()});
+$('reset').addEventListener('click',()=>{fields.forEach(id=>$(id).value='');$('watermark').value='Nana Tabhita';$('category').value='Karakter';$('output').value='';currentPrompt='';$('status').textContent='Form direset'});
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');$('category').value=btn.dataset.category;}));
+function getFavorites(){try{return JSON.parse(localStorage.getItem('tabhitaFavorites')||'[]')}catch(e){return[]}}
+function setFavorites(a){localStorage.setItem('tabhitaFavorites',JSON.stringify(a));renderFavorites()}
+function renderFavorites(){const a=getFavorites();$('count').textContent=a.length+' prompt';$('favorites').innerHTML='';if(!a.length){$('favorites').innerHTML='<p class="small">Belum ada prompt favorit. Simpan prompt pertamamu di sini!</p>';return}
+a.forEach((p,i)=>{const item=document.createElement('div');item.className='favorite-item';const title=document.createElement('strong');title.textContent=p.title||'Prompt '+(i+1);const content=document.createElement('p');content.textContent=p.text;const actions=document.createElement('div');actions.className='favorite-actions';const load=document.createElement('button');load.className='btn secondary';load.textContent='Load';load.onclick=()=>{$('output').value=p.text;currentPrompt=p.text;$('status').textContent='Favorite dimuat'};const del=document.createElement('button');del.className='btn ghost';del.textContent='Hapus';del.onclick=()=>{const arr=getFavorites();arr.splice(i,1);setFavorites(arr)};actions.append(load,del);item.append(title,content,actions);$('favorites').append(item)})}
+$('save').addEventListener('click',()=>{if(!currentPrompt)buildPrompt();const a=getFavorites();if(a.some(x=>x.text===currentPrompt)){$('status').textContent='Sudah ada di Favorites';return}a.unshift({title:val('subject')||'My creative prompt',text:currentPrompt});setFavorites(a);$('status').textContent='Disimpan ke Favorites ♡'});
+renderFavorites();
+</script>
+</body>
+</html>
