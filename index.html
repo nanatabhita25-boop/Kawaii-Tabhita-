@@ -57,6 +57,24 @@ footer{text-align:center;color:#a08d95;font-size:11px;padding:12px}
     <div class="actions"><button class="btn primary" id="copy">Copy Prompt</button><button class="btn secondary" id="save">♡ Save Favorite</button></div>
   </section>
   <section class="card">
+  <h2>🖼️ Create Your Image</h2>
+  <p class="small">Ubah prompt menjadi gambar AI.</p>
+  <button class="btn primary" id="makeImage">
+    ✨ Generate Image
+  </button>
+  <p id="imageStatus">Belum ada gambar.</p>
+  <img id="imageResult" alt="Hasil gambar AI"
+       style="display:none;width:100%;border-radius:14px">
+  <button class="btn secondary" id="downloadImage" disabled>
+    ⬇ Download Image
+  </button>
+  <textarea id="revision"
+    placeholder="Tulis perubahan gambar di sini..."></textarea>
+  <button class="btn secondary" id="reviseImage">
+    Buat Variasi Baru
+  </button>
+  </section>
+  <section class="card">
     <div class="output-head"><h2>⭐ My Favorites</h2><span class="small" id="count">0 prompt</span></div>
     <div id="favorites"><p class="small">Belum ada prompt favorit. Simpan prompt pertamamu di sini!</p></div>
   </section>
@@ -98,6 +116,62 @@ function renderFavorites(){const a=getFavorites();$('count').textContent=a.lengt
 a.forEach((p,i)=>{const item=document.createElement('div');item.className='favorite-item';const title=document.createElement('strong');title.textContent=p.title||'Prompt '+(i+1);const content=document.createElement('p');content.textContent=p.text;const actions=document.createElement('div');actions.className='favorite-actions';const load=document.createElement('button');load.className='btn secondary';load.textContent='Load';load.onclick=()=>{$('output').value=p.text;currentPrompt=p.text;$('status').textContent='Favorite dimuat'};const del=document.createElement('button');del.className='btn ghost';del.textContent='Hapus';del.onclick=()=>{const arr=getFavorites();arr.splice(i,1);setFavorites(arr)};actions.append(load,del);item.append(title,content,actions);$('favorites').append(item)})}
 $('save').addEventListener('click',()=>{if(!currentPrompt)buildPrompt();const a=getFavorites();if(a.some(x=>x.text===currentPrompt)){$('status').textContent='Sudah ada di Favorites';return}a.unshift({title:val('subject')||'My creative prompt',text:currentPrompt});setFavorites(a);$('status').textContent='Disimpan ke Favorites ♡'});
 renderFavorites();
+  renderFavorites();
+  const IMAGE_API = "https://orange-stabhita-image-apiky-65a6.nana-tabhita25.workers.dev";
+
+async function createImage(prompt) {
+  const status = $("imageStatus");
+  const image = $("imageResult");
+  const download = $("downloadImage");
+
+  if (!prompt) {
+    status.textContent = "Buat prompt terlebih dahulu.";
+    return;
+  }
+
+  status.textContent = "Sedang membuat gambar... Mohon tunggu.";
+  image.style.display = "none";
+  download.disabled = true;
+
+  try {
+    const response = await fetch(IMAGE_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Gagal membuat gambar.");
+    }
+
+    image.src = data.image;
+    image.style.display = "block";
+    download.disabled = false;
+    status.textContent = "Gambar berhasil dibuat! ❤️";
+  } catch (error) {
+    status.textContent = "Gagal: " + error.message;
+  }
+}
+
+$("makeImage").addEventListener("click", () => {
+  createImage(currentPrompt || $("output").value.trim());
+});
+
+$("reviseImage").addEventListener("click", () => {
+  const revision = $("revision").value.trim();
+  const original = currentPrompt || $("output").value.trim();
+  createImage(original + ". Create a new variation with these changes: " + revision);
+});
+
+$("downloadImage").addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.href = $("imageResult").src;
+  link.download = "Tabhita-Studio.png";
+  link.click();
+});
 </script>
 </body>
 </html>
+
